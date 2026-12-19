@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding: 15px 10px;
+  margin-inline: 400px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+nav {
+  background-color: rgb(78, 102, 169);
+  padding: 15px 10px;
+  border-radius: 10px;
+  position: sticky;
+  top: 10px;
+
+  small {
+    font-weight: 400;
+    font-size: 0.7em;
+    opacity: 0.85;
+  }
+}
+
+.chats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0;
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+        .user {
+      display: flex;
+      justify-content: flex-end;
+      background-color: #2563eb;
+      color: white;
+      margin-inline-start: auto;
+      border-radius: 10px;
+      width: fit-content;
+      padding: 10px;
+    }
+    .ai {
+      display: flex;
+      justify-content: flex-start;
+      background-color: rgba(169, 169, 169, 0.681);
+      margin-inline-start: auto;
+      border-radius: 10px;
+      width: 100%;
+      padding: 10px;
+    }
+    .model-tag {
+      align-self: flex-start;
+      font-size: 12px;
+      color: #59636e;
+      padding-inline: 4px;
+    }
+  }
+}
+
+.error-banner {
+  background-color: #fde8e8;
+  color: #9b1c1c;
+  border: 1px solid #f5b5b5;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.prompt-box {
+  background-color: rgb(53, 18, 18);
+  position: sticky;
+  bottom: 10px;
+  border-radius: 10px;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  left: 0;
+  right: 0;
+
+  select {
+    width: 22%;
+    min-width: 0;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: none;
+    background-color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 10px;
+    border-radius: 10px;
+    border: none;
+  }
+  button {
+    width: 15%;
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+}
+
+@media (width <= 1500px) {
+  body {
+    margin: 0;
+  }
+}
+
+@media (width <= 700px) {
+  .prompt-box {
+    flex-wrap: wrap;
+
+    select {
+      width: 100%;
+      padding: 10px 8px;
+    }
+    button {
+      width: auto;
+      padding: 0 16px;
+    }
+  }
+}
