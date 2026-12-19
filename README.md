@@ -2,7 +2,7 @@
 
 An AI chat application built with **Express**, **MongoDB** and the **Vercel AI SDK**, powered by Google Gemini. The chatbot acts as **CodeBuddy**, a friendly coding tutor, remembers the whole conversation, and lets you choose which Gemini model answers.
 
-**Live link:** <PASTE_YOUR_VERCEL_URL_HERE>
+**Live link:** https://chat-app-group-9-49f4.vercel.app/
 
 ## Features
 
