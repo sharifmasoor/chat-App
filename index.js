@@ -32,9 +32,6 @@ const MODELS = [
   { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash Lite (fastest)" },
   { id: "gemini-3.5-flash", label: "Gemini 3.5 Flash" },
   { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash (newest)" },
-  { id: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash Lite" },
-  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
-  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro (smartest, slower)" },
 ];
 const DEFAULT_MODEL = MODELS[0].id;
 const isValidModel = (id) => MODELS.some((m) => m.id === id);
@@ -124,6 +121,8 @@ app.post("/new", async (req, res) => {
       model: google(model), // model chosen in the dropdown
       instructions: SYSTEM_PROMPT, // the chatbot's role
       messages: [...history, { role: "user", content: prompt }], // memory + new prompt
+      maxRetries: 1, // don't keep retrying a failing model
+      abortSignal: AbortSignal.timeout(45_000), // fail fast (Vercel kills at 60s)
     });
 
     await Chat.create({ user_prompt: prompt, ai_response: text, model });
@@ -131,7 +130,10 @@ app.post("/new", async (req, res) => {
   } catch (err) {
     console.error("AI error:", err.message);
     await renderHome(res, {
-      error: `Could not get a reply from ${model}. Try again or pick another model.`,
+      error:
+        err.name === "TimeoutError" || err.name === "AbortError"
+          ? `${model} took too long to answer. Please pick another model and try again.`
+          : `Could not get a reply from ${model}. Try again or pick another model.`,
       prompt,
       model,
     });
